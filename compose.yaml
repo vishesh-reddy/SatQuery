@@ -1,0 +1,46 @@
+name: satquery-v2
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: satquery
+      POSTGRES_USER: satquery
+      POSTGRES_PASSWORD: ${SATQUERY_DB_PASSWORD:-localdev}
+    volumes:
+      - v2-data:/var/lib/postgresql/data
+      - ./infrastructure/001_initial.sql:/docker-entrypoint-initdb.d/20-satquery.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U satquery -d satquery"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${SATQUERY_PORT:-8000}:8000"
+    environment:
+      SATQUERY_DATABASE_URL: "postgresql://satquery:${SATQUERY_DB_PASSWORD:-localdev}@db:5432/satquery"
+      GROQ_API_KEY: ${SATQUERY_GROQ_KEY:-}
+      HINDSIGHT_API_KEY: ${SATQUERY_HINDSIGHT_KEY:-}
+      SATQUERY_BANK: ${SATQUERY_BANK:-satquery-v2}
+      HINDSIGHT_BASE_URL: ${SATQUERY_MEMORY_URL:-https://api.hindsight.vectorize.io}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DATABASE_URL: "postgresql://satquery:${SATQUERY_DB_PASSWORD:-localdev}@db:5432/satquery"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  v2-data:

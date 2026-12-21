@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!backend/
+backend/*
+!backend/vision.py
+!satquery/
+satquery/*
+!satquery/*.py
+!tests/
+tests/*
+!tests/*.py
