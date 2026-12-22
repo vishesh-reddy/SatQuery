@@ -32,6 +32,21 @@ services:
       interval: 5s
       timeout: 5s
       retries: 15
+  web:
+    profiles: ["web"]
+    build: ./apps/web
+    ports:
+      - "127.0.0.1:${SATQUERY_WEB_PORT:-3000}:3000"
+    environment:
+      SATQUERY_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/backend/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
   test:
     profiles: ["test"]
     build:

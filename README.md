@@ -1,5 +1,15 @@
 # SatQuery AI
 
+## 2.0 imagery workspace
+
+From this branch, run `docker compose up -d --build --wait web` and open
+[the workspace](http://127.0.0.1:3000). Try a NASA sample or inspect a JPEG,
+PNG or WebP locally. Hosted interpretation requires a server-side Groq key.
+
+[Frontend walkthrough and tests](docs/v2/WORKSPACE.md) · [FastAPI and PostGIS guide](docs/v2/README.md) · [Research plan](docs/v2/PRODUCT.md)
+
+## Original Flask prototype
+
 SatQuery AI is an interactive satellite-imagery analysis prototype combining a vision-language model with persistent Hindsight memory.
 
 ## Current prototype

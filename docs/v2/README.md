@@ -1,5 +1,7 @@
 # SatQuery 2.0 · Developer guide
 
+**Phase 3** — [Run the imagery workspace, learn its controls and test the frontend](WORKSPACE.md).
+
 [Product scope, research plan and backlog](PRODUCT.md) · [API code](../../satquery/api.py) · [Storage](../../infrastructure/001_initial.sql)
 
 This branch adds a local, single-analyst FastAPI service alongside the original
